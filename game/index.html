@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chainspell — a word-chain forge game</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">CHAIN<span>SPELL</span></div>
+    <div class="hud-stat"><label>LEVEL</label><strong id="hud-level">1</strong></div>
+    <div class="hud-stat"><label>SCORE</label><strong id="hud-score">0</strong></div>
+    <div class="hud-target">
+      <label>TARGET <span id="hud-target">120</span></label>
+      <div class="bar"><div id="target-fill" class="fill target"></div></div>
+    </div>
+    <div class="hud-timer">
+      <label>TIME <span id="hud-time">90</span>s</label>
+      <div class="bar"><div id="time-fill" class="fill time"></div></div>
+    </div>
+  </header>
+
+  <main id="board">
+    <section id="chain-panel">
+      <div id="chain-line">Spell any word to start the chain.</div>
+      <div id="chain-mult">CHAIN ×1.0</div>
+      <div id="history"></div>
+    </section>
+
+    <section id="word-panel">
+      <div id="current-word" class="word-empty">Type or tap letters…</div>
+      <div id="word-score"></div>
+      <div id="message" class="info">Welcome to Chainspell!</div>
+    </section>
+
+    <section id="rack" aria-label="Letter rack"></section>
+
+    <section id="controls">
+      <button id="btn-submit" class="primary">Spell it ⏎</button>
+      <button id="btn-clear">Clear ⌫</button>
+      <button id="btn-shuffle">Shuffle</button>
+      <button id="btn-break">Break chain −10</button>
+      <button id="btn-redraw">Fresh letters −15</button>
+    </section>
+  </main>
+
+  <div id="title-screen" class="overlay">
+    <div class="panel">
+      <h1>CHAIN<span>SPELL</span></h1>
+      <p class="tagline">Every word must begin where the last one ended.</p>
+      <ol class="rules">
+        <li><b>Spell a word</b> from your 7-letter rack — type it or tap the tiles, then Enter.</li>
+        <li><b>The chain:</b> your next word must <b>start with the last letter</b> of the word you just played. Chain words to grow your multiplier: ×1.5, ×2.0, ×2.5…</li>
+        <li><b>Ember tiles</b> burn for 10 seconds — spell with one before it fizzles and its letter pays double.</li>
+        <li><b>Beat the target</b> before the 90-second timer ends to level up (bonus time, thinner each level — and the target climbs faster than your chain). Stuck? Break the chain (−10) or draw fresh letters (−15).</li>
+      </ol>
+      <p class="controls-line">Keyboard: letters to spell · Enter to submit · Backspace to undo · Esc to clear · S shuffle</p>
+      <button id="btn-start" class="primary big">▶ Start playing</button>
+      <p class="best-line">Best score: <span id="title-best">0</span></p>
+    </div>
+  </div>
+
+  <div id="over-screen" class="overlay hidden">
+    <div class="panel">
+      <h1>TIME'S UP!</h1>
+      <p class="tagline">The chain is over — how far did you forge it?</p>
+      <div id="over-stats" class="stats"></div>
+      <button id="btn-again" class="primary big">↻ Play again</button>
+      <p class="best-line">Best score: <span id="over-best">0</span></p>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
